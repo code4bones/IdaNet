@@ -1,0 +1,37 @@
+# Python and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# IDA databases, sidecars and local settings
+.idapro/
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.hexlic
+*.reg
+/settings.json
+
+# Local test output and editor files
+artifacts/
+*.log
+*.dmp
+*.tmp
+idasrv-smoke.json
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store

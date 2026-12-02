@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>IdaNet</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#binary" aria-label="IdaNet — бинарник">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Ida<span class="brand-accent">Net</span></span>
+      </a>
+      <div class="connection">
+        <span class="connection-state" id="connection-state" role="status">Подключение…</span>
+        <span class="connection-instance mono" id="connection-instance" hidden></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main-shell">
+    <nav class="tabs" aria-label="Разделы IdaNet">
+      <a href="#binary" data-tab="binary" aria-current="page">Бинарник</a>
+      <a href="#jobs" data-tab="jobs">Задания</a>
+      <a href="#help" data-tab="help">Справка</a>
+    </nav>
+    <noscript><p class="notice">Для панели IdaNet требуется JavaScript.</p></noscript>
+    <p class="notice error" id="connection-error" role="alert" hidden></p>
+
+    <section class="view" id="view-binary" aria-labelledby="binary-title">
+      <div class="page-heading">
+        <div>
+          <h1 id="binary-title">Бинарник</h1>
+          <p id="binary-subtitle" class="subtitle mono" hidden></p>
+        </div>
+        <button type="button" class="button" id="binary-refresh">Обновить</button>
+      </div>
+      <p class="notice" id="binary-status" role="status">Читаем информацию о базе…</p>
+      <div id="binary-content" hidden>
+        <dl class="metrics" id="binary-metrics" aria-label="Содержимое базы"></dl>
+        <div class="binary-grid" id="binary-facts"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-jobs" aria-labelledby="jobs-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="jobs-title">Задания</h1>
+          <p class="subtitle" id="job-summary" hidden></p>
+        </div>
+        <button type="button" class="button" id="jobs-refresh">Обновить</button>
+      </div>
+      <p class="notice" id="jobs-status" role="status">Загружаем задания…</p>
+      <div class="jobs-grid" id="jobs-content" hidden>
+        <section class="panel job-list" aria-label="Список заданий">
+          <div class="job-toolbar" role="group" aria-label="Состояние задания">
+            <button type="button" data-job-filter="all" aria-pressed="true">Все</button>
+            <button type="button" data-job-filter="active" aria-pressed="false">Активные</button>
+            <button type="button" data-job-filter="finished" aria-pressed="false">Завершённые</button>
+          </div>
+          <div class="table-wrap" id="job-table" hidden>
+            <table>
+              <thead><tr><th scope="col">Метод</th><th scope="col">Состояние</th><th scope="col">Создано</th></tr></thead>
+              <tbody id="job-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="job-empty" hidden></p>
+        </section>
+        <section class="panel job-detail" id="job-detail" aria-label="Подробности задания">
+          <p class="empty">Выберите задание, чтобы увидеть его прогресс и результат.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-help" aria-labelledby="help-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="help-title">Справочник RPC</h1>
+          <p class="subtitle" id="help-summary" hidden></p>
+        </div>
+        <button type="button" class="button" id="help-refresh">Обновить</button>
+      </div>
+      <p class="notice" id="help-status" role="status">Загружаем справочник…</p>
+      <div class="help-grid" id="help-content" hidden>
+        <aside class="panel help-sidebar" aria-label="Оглавление">
+          <label for="help-search">Поиск метода</label>
+          <input type="search" id="help-search" placeholder="Например, hexrays.ctree" autocomplete="off">
+          <nav id="help-toc" aria-label="Группы и методы RPC"></nav>
+        </aside>
+        <article class="panel doc" id="help-doc" aria-label="Документация"></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
